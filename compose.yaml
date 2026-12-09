@@ -1,23 +1,36 @@
 services:
   emby_server:
     image: emby/embyserver:latest
+    container_name: emby_server
     restart: unless-stopped
-    ports: ["8096:8096"]
+    ports:
+      - "8096:8096"
     volumes:
-      - emby_config:/config
-      - ./media:/media:ro
+      - "./emby/config:/config"
+      - "./media:/media"
+    environment:
+      - TZ=Asia/Shanghai
+
   emby_115:
     image: sunuo/emby_115:latest
+    container_name: emby_115
+    restart: "on-failure:5"
     env_file: ./115.env
-    restart: unless-stopped
-    depends_on: [emby_server]
+    depends_on:
+      emby_server:
+        condition: service_started
+
   emby_nginx:
     image: sunuo/emby_nginx:latest
-    depends_on: [emby_115]
-    restart: unless-stopped
-    ports: ["8097:80"]
+    container_name: emby_nginx
+    restart: "on-failure:5"
+    ports:
+      - "8097:80"
+    depends_on:
+      emby_115:
+        condition: service_started
     logging:
       driver: json-file
-      options: {max-size: "10m", max-file: "3"}
-volumes:
-  emby_config:
+      options:
+        max-size: "10m"
+        max-file: "3"
