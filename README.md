@@ -1,4 +1,4 @@
-# emby-115-suite
+# emby-115
 
 Emby 播放 115 网盘视频，让播放器**直连 115 CDN**，视频流量不经过 NAS。
 
@@ -571,8 +571,6 @@ docker build -t sunuo/emby_nginx:test ./nginx
 推送 `115/**` 或 `nginx/**` 的改动到 `main`，对应的 GitHub Actions 会自动构建；也可以在 Actions 页面手动运行。
 
 需要在仓库 Secrets 里配置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`（推送权限）。
-
-> 旧仓库 `emby_115` / `emby_nginx` 如果还留着自动发布，记得关掉，否则两边会互相覆盖同名 `latest` 标签。
 
 ---
 
