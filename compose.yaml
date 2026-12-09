@@ -1,17 +1,23 @@
 services:
+  emby_server:
+    image: emby/embyserver:latest
+    restart: unless-stopped
+    ports: ["8096:8096"]
+    volumes:
+      - emby_config:/config
+      - ./media:/media:ro
   emby_115:
     image: sunuo/emby_115:latest
     env_file: ./115.env
     restart: unless-stopped
+    depends_on: [emby_server]
   emby_nginx:
     image: sunuo/emby_nginx:latest
-    ports: ["8097:80"]
     depends_on: [emby_115]
     restart: unless-stopped
+    ports: ["8097:80"]
     logging:
       driver: json-file
       options: {max-size: "10m", max-file: "3"}
-networks:
-  default:
-    external: true
-    name: ${EMBY_NETWORK:-media_default}
+volumes:
+  emby_config:
