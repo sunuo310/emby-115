@@ -193,6 +193,13 @@ services:
     depends_on:
       emby_server:
         condition: service_started
+    environment:
+      - TZ=Asia/Shanghai
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   emby_nginx:
     image: sunuo/emby_nginx:latest
@@ -203,6 +210,8 @@ services:
     depends_on:
       emby_115:
         condition: service_started
+    environment:
+      - TZ=Asia/Shanghai
     logging:
       driver: json-file
       options:
