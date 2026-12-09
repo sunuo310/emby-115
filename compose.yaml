@@ -1,0 +1,17 @@
+services:
+  emby_115:
+    image: sunuo/emby_115:latest
+    env_file: ./115.env
+    restart: unless-stopped
+  emby_nginx:
+    image: sunuo/emby_nginx:latest
+    ports: ["8097:80"]
+    depends_on: [emby_115]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  default:
+    external: true
+    name: ${EMBY_NETWORK:-media_default}
